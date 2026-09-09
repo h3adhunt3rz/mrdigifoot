@@ -444,9 +444,10 @@ async function init(competition) {
       t.setAttribute("aria-selected", active ? "true" : "false");
     });
 
+    const cacheBuster = "?v=" + Date.now();
     let data;
     try {
-        const res = await fetch(fixturesFile);
+        const res = await fetch(fixturesFile + cacheBuster);
         data = await res.json();
     } catch (e) {
         appContainer.innerHTML = `<div class="empty-state">Impossible de charger les matchs.</div>`;
@@ -460,7 +461,7 @@ async function init(competition) {
     // Sélection éditoriale curée depuis la webapp (curation → push git)
     let selection = null;
     try {
-        const sres = await fetch(selectionFile);
+        const sres = await fetch(selectionFile + cacheBuster);
         if (sres.ok) {
             const s = await sres.json();
             if (s && Array.isArray(s.match_ids) && s.match_ids.length) selection = s;
