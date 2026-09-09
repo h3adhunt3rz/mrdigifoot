@@ -52,7 +52,7 @@
                 <img src="../logos/mrdigifoot.png" class="site-nav-logo" alt="Mr DigiFoot">
             </a>
             <div class="site-nav-links">
-                <a href="." class="site-nav-link site-nav-link--cta is-current"><span class="btn-emoji">🔮</span> Prédictions EPL</a>
+                <a href="." class="site-nav-link site-nav-link--cta is-current"><span class="btn-emoji">🔮</span> Prédictions</a>
             </div>
         </div>
     </nav>
@@ -64,7 +64,11 @@
     <div class="grain"></div>
 
     <header class="page-head">
-        <h1 class="page-h1">🔮 Prédictions Premier League — Pronostics EPL</h1>
+        <div class="pred-tabs" role="tablist" aria-label="Compétition">
+            <button class="pred-tab is-active" data-comp="EPL" role="tab" aria-selected="true">🦁 Premier League</button>
+            <button class="pred-tab" data-comp="UCL" role="tab" aria-selected="false">🏆 Ligue des Champions</button>
+        </div>
+        <h1 class="page-h1" id="page-h1">🔮 Prédictions Premier League — Pronostics EPL</h1>
         <p class="page-sub page-sub--notice">⚠️ Ton vote est définitif — réfléchis bien avant de cliquer. Pas de remboursement, pas de retour, pas de « j'étais sûr d'avoir mis N » (mentir, c'est mal). Ton 1er choix est le bon. Promis.</p>
     </header>
 
@@ -74,14 +78,14 @@
         </div>
     </main>
 
-    <section class="seo-text" aria-hidden="false">
-        <p>Pronostique les résultats des matchs de la <strong>Premier League</strong> : pour chaque carte, tu fais ton pronostic (1, N ou 2) et tu compares avec les votes de la communauté. Découvre les répartitions des pronostics après ton vote.</p>
+    <section class="seo-text" id="seo-text" aria-hidden="false">
+        <p>Pronostique les résultats des matchs de la <strong>Premier League</strong> et de la <strong>Ligue des Champions</strong> : pour chaque carte, tu fais ton pronostic (1, N ou 2) et tu compares avec les votes de la communauté. Découvre les répartitions des pronostics après ton vote.</p>
     </section>
 
     <section class="newsletter-band">
         <div class="newsletter-band-inner">
             <h3 class="newsletter-title">💌 Reçois les résultats & la newsletter</h3>
-            <p class="newsletter-sub">Vérifie tes pronostics, suis l'EPL et reçois du contenu foot chaque semaine.</p>
+            <p class="newsletter-sub">Vérifie tes pronostics, suis l'EPL et la Ligue des Champions et reçois du contenu foot chaque semaine.</p>
             <div class="newsletter-form" data-newsletter>
                 <iframe name="hidden_systeme_iframe" id="hidden_systeme_iframe" style="display:none;"></iframe>
                 <form id="systeme-optin-form" method="post" action="https://systeme.io/embedded/44083581/subscription" target="hidden_systeme_iframe">

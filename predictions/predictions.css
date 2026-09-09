@@ -257,6 +257,38 @@ body {
     text-align: center;
     letter-spacing: 0.02em;
 }
+
+/* --- Onglets compétition (EPL / UCL) --- */
+.pred-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.pred-tab {
+    font-family: var(--font-ui, 'Space Grotesk', sans-serif);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+}
+.pred-tab:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+.pred-tab.is-active {
+    background: linear-gradient(135deg, rgba(192, 157, 60, 0.28), rgba(192, 157, 60, 0.12));
+    border-color: rgba(192, 157, 60, 0.55);
+    color: #e9d18a;
+    box-shadow: 0 4px 18px rgba(192, 157, 60, 0.18);
+}
 .seo-text {
     width: 100%;
     max-width: 1200px;
@@ -842,6 +874,10 @@ body {
 .card-badge-top--epl {
     border-color: rgba(192, 90, 255, 0.4);
     color: #c084fc;
+}
+.card-badge-top--ucl {
+    border-color: rgba(59, 130, 246, 0.45);
+    color: #60a5fa;
 }
 .card-badge-top ~ .fx-arena {
     margin-top: 20px;

@@ -209,6 +209,7 @@ async function saveVote(f, choice) {
         const token = await getTurnstileToken();
         const body = {
             fixture_id: f.id,
+            competition: f.competition || "",
             home_team_id: f.home_team_id,
             away_team_id: f.away_team_id,
             home_name: f.home_name,
@@ -270,6 +271,10 @@ function buildCard(f) {
     const seasonParts = f.season ? f.season.split("-") : [];
     const seasonShort = seasonParts.length === 2 ? seasonParts[0].slice(-2) + "/" + seasonParts[1].slice(-2) : "";
 
+    const isUcl = f.competition === "UCL";
+    const badgeClass = isUcl ? "card-badge-top--ucl" : "card-badge-top--epl";
+    const badgeText = isUcl ? `🏆 UCL ${seasonShort}` : `🦁 EPL ${seasonShort}`;
+
     const choiceBtnHTML = (val, label, sub) => `
         <button class="pred-choice-btn" data-save-pred="${escapeAttr(f.id)}" data-choice="${val}">
             <span class="pred-choice-val">${label}</span>
@@ -282,7 +287,7 @@ function buildCard(f) {
       <div class="fx-card-inner" data-variant="global">
         ${f.date ? `<span class="card-date-top">${formatDateDMY(f.date)}</span>` : ""}
         ${roundText ? `<span class="card-round-top">${roundText}</span>` : ""}
-        <span class="card-badge-top card-badge-top--epl">🦁 EPL ${seasonShort}</span>
+        <span class="card-badge-top ${badgeClass}">${badgeText}</span>
         <div class="fx-arena">
           <div class="fx-team home ${played ? (f.home_score > f.away_score ? "result-win" : (f.home_score < f.away_score ? "result-loss" : "")) : ""}">
             ${logoHTML(f.home_team_id, 0)}
@@ -413,13 +418,35 @@ function enhanceCards3D(root) {
 }
 
 /* --- Initialisation --- */
-async function init() {
+async function init(competition) {
     const appContainer = document.getElementById("predictions-app") || document.getElementById("card-grid");
     if (!appContainer) return;
 
+    competition = competition || "EPL";
+    const isUcl = competition === "UCL";
+    const fixturesFile = isUcl ? "fixtures-ucl.json" : "fixtures.json";
+    const selectionFile = isUcl ? "selection-ucl.json" : "selection.json";
+
+    // Met à jour le H1, le texte SEO et les onglets
+    const h1 = document.getElementById("page-h1");
+    if (h1) h1.textContent = isUcl
+      ? "🔮 Prédictions Ligue des Champions — Pronostics UCL"
+      : "🔮 Prédictions Premier League — Pronostics EPL";
+    const seoText = document.getElementById("seo-text");
+    if (seoText) {
+      seoText.innerHTML = isUcl
+        ? "<p>Pronostique les résultats des matchs de la <strong>Ligue des Champions</strong> : pour chaque carte, tu fais ton pronostic (1, N ou 2) et tu compares avec les votes de la communauté. Découvre les répartitions des pronostics après ton vote.</p>"
+        : "<p>Pronostique les résultats des matchs de la <strong>Premier League</strong> : pour chaque carte, tu fais ton pronostic (1, N ou 2) et tu compares avec les votes de la communauté. Découvre les répartitions des pronostics après ton vote.</p>";
+    }
+    document.querySelectorAll(".pred-tab").forEach(t => {
+      const active = t.getAttribute("data-comp") === competition;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
     let data;
     try {
-        const res = await fetch("fixtures.json");
+        const res = await fetch(fixturesFile);
         data = await res.json();
     } catch (e) {
         appContainer.innerHTML = `<div class="empty-state">Impossible de charger les matchs.</div>`;
@@ -433,7 +460,7 @@ async function init() {
     // Sélection éditoriale curée depuis la webapp (curation → push git)
     let selection = null;
     try {
-        const sres = await fetch("selection.json");
+        const sres = await fetch(selectionFile);
         if (sres.ok) {
             const s = await sres.json();
             if (s && Array.isArray(s.match_ids) && s.match_ids.length) selection = s;
@@ -698,6 +725,17 @@ function initNewsletterForm() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    init();
+    let currentComp = new URLSearchParams(location.search).get("comp") || "EPL";
+    init(currentComp);
+
+    document.querySelectorAll(".pred-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+            const comp = tab.getAttribute("data-comp");
+            if (comp === currentComp) return;
+            currentComp = comp;
+            init(comp);
+        });
+    });
+
     initNewsletterForm();
 });
